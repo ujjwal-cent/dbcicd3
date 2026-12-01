@@ -1,0 +1,8 @@
+-- DROP FUNCTION public.vector_sub(vector, vector);
+
+CREATE OR REPLACE FUNCTION public.vector_sub(vector, vector)
+ RETURNS vector
+ LANGUAGE c
+ IMMUTABLE PARALLEL SAFE STRICT
+AS '$libdir/vector', $function$vector_sub$function$
+;
